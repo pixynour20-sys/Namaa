@@ -1,0 +1,6 @@
+{
+  "name": "NAMAA | نَماء",
+  "description": "Smart food rescue and redistribution platform in Saudi Arabia transforming surplus food into measurable community impact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,404 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
+    --font-sans: 'DM Sans', 'IBM Plex Sans Arabic', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  html[dir="rtl"] {
+    font-family: 'IBM Plex Sans Arabic', 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display {
+    font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  img, svg, video {
+    max-width: 100%;
+  }
+
+  button, a, select, input, label {
+    touch-action: manipulation;
+  }
+
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   NAMAA Refined Motion & Micro-Interactions
+   ========================================================= */
+
+@keyframes namaaPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes namaaSectionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes namaaCardReveal {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes namaaBarGrowY {
+  from {
+    opacity: 0.35;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes namaaBarGrowX {
+  from {
+    opacity: 0.35;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.namaa-page-enter {
+  animation: namaaPageEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.namaa-section-enter {
+  animation: namaaSectionEnter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.namaa-bar-grow-y {
+  transform-origin: bottom;
+  animation: namaaBarGrowY 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.namaa-bar-grow-x {
+  transform-origin: left;
+  animation: namaaBarGrowX 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[dir="rtl"] .namaa-bar-grow-x {
+  transform-origin: right;
+}
+
+/* 3D Interactive Cards: perspective tilt, directional layered depth shadows, and mouse-following spotlight */
+:is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"])) {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: namaaCardReveal 440ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transform:
+    perspective(950px)
+    translate3d(0, var(--namaa-ty, 0px), 0)
+    rotateX(var(--namaa-rx, 0deg))
+    rotateY(var(--namaa-ry, 0deg))
+    scale(var(--namaa-s, 1));
+  box-shadow:
+    var(--namaa-sx, 0px) calc(var(--namaa-sy, 0px) + 6px) 22px -10px rgba(17, 24, 18, calc(0.05 + var(--namaa-glow-o, 0) * 0.14)),
+    0 2px 8px -2px rgba(22, 101, 52, calc(0.02 + var(--namaa-glow-o, 0) * 0.10)),
+    0 0 0 1px rgba(101, 163, 13, calc(var(--namaa-glow-o, 0) * 0.24)),
+    0 0 24px -4px rgba(101, 163, 13, calc(var(--namaa-glow-o, 0) * 0.20));
+  transition:
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.dark :is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"])) {
+  box-shadow:
+    var(--namaa-sx, 0px) calc(var(--namaa-sy, 0px) + 8px) 26px -10px rgba(0, 0, 0, calc(0.22 + var(--namaa-glow-o, 0) * 0.38)),
+    0 4px 12px -4px rgba(16, 185, 129, calc(var(--namaa-glow-o, 0) * 0.10)),
+    0 0 0 1px rgba(132, 204, 22, calc(var(--namaa-glow-o, 0) * 0.26)),
+    0 0 26px -4px rgba(101, 163, 13, calc(var(--namaa-glow-o, 0) * 0.22));
+}
+
+:is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"]))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--namaa-glow-o, 0);
+  background:
+    radial-gradient(
+      260px circle at var(--namaa-gx, 50%) var(--namaa-gy, 50%),
+      rgba(163, 230, 53, 0.18),
+      rgba(101, 163, 13, 0.08) 38%,
+      transparent 70%
+    );
+}
+
+.dark :is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"]))::after {
+  background:
+    radial-gradient(
+      280px circle at var(--namaa-gx, 50%) var(--namaa-gy, 50%),
+      rgba(163, 230, 53, 0.16),
+      rgba(16, 185, 129, 0.08) 40%,
+      transparent 72%
+    );
+}
+
+[data-namaa-3d-active="1"] {
+  will-change: transform;
+  z-index: 5;
+  border-color: rgba(101, 163, 13, 0.48) !important;
+}
+
+.dark [data-namaa-3d-active="1"] {
+  border-color: rgba(132, 204, 22, 0.44) !important;
+}
+
+/* Staggered card entrance cadence */
+:is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"])):nth-child(2) { animation-delay: 40ms; }
+:is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"])):nth-child(3) { animation-delay: 80ms; }
+:is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"])):nth-child(4) { animation-delay: 120ms; }
+:is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"])):nth-child(5) { animation-delay: 160ms; }
+:is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"])):nth-child(6) { animation-delay: 200ms; }
+:is(
+  article[class*="rounded-xl"],
+  [class*="grid"] > div[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > div[class*="rounded-lg"][class*="border"],
+  [class*="grid"] > button[class*="rounded-xl"][class*="border"],
+  [class*="grid"] > button[class*="rounded-lg"][class*="border"],
+  [class*="space-y-"] > div[class*="rounded-lg"][class*="border"]:not(:has([class*="grid"])),
+  .namaa-card
+):not(.fixed *):not(form):not(:has(form)):not(:has(table)):not(:has(svg[viewBox="0 0 800 480"])):nth-child(n + 7) { animation-delay: 240ms; }
+
+/* Subtle image zoom inside food surplus cards */
+article[class*="rounded-xl"] img {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Inputs, selects & textareas: smooth hover & olive focus glow */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  transition:
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    background-color 200ms ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: #65A30D;
+  box-shadow: 0 0 0 3px rgba(101, 163, 13, 0.16);
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus-visible,
+.dark select:focus-visible,
+.dark textarea:focus-visible {
+  border-color: #84CC16;
+  box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.18);
+}
+
+/* Buttons: tactile press response on both mobile and desktop (excluding 3D card-buttons) */
+button:not(:disabled):not([class*="grid"] > button[class*="border"]),
+a[role="button"] {
+  transition:
+    translate 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+button:not(:disabled):not([class*="grid"] > button[class*="border"]):active,
+a[role="button"]:active {
+  scale: 0.965;
+}
+
+/* Desktop/pointer hover effects (never sticky on touchscreens) */
+@media (hover: hover) and (pointer: fine) {
+  article[class*="rounded-xl"]:hover img {
+    transform: scale(1.035);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):hover:not(:disabled):not(:focus),
+  select:hover:not(:disabled):not(:focus),
+  textarea:hover:not(:disabled):not(:focus) {
+    border-color: rgba(101, 163, 13, 0.45);
+  }
+
+  button:not(:disabled):not([class*="grid"] > button[class*="border"])[class*="px-"]:hover {
+    translate: 0 -1px;
+  }
+
+  button:not(:disabled):not([class*="grid"] > button[class*="border"])[class*="bg-[#166534]"]:hover {
+    box-shadow:
+      0 6px 16px -6px rgba(22, 101, 52, 0.42),
+      0 0 12px -2px rgba(101, 163, 13, 0.22);
+  }
+
+  button:not(:disabled):not([class*="grid"] > button[class*="border"])[class*="border"]:hover {
+    box-shadow:
+      0 4px 12px -6px rgba(22, 101, 52, 0.16),
+      0 0 0 1px rgba(101, 163, 13, 0.16);
+  }
+}
+
+/* Donate With Us Thank-You Botanical Reveal */
+@keyframes namaaThankYouBloom {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes namaaAuraPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(22, 101, 52, 0.18), 0 0 0 10px rgba(101, 163, 13, 0.07);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 8px rgba(22, 101, 52, 0.10), 0 0 0 18px rgba(101, 163, 13, 0.03);
+  }
+}
+
+.namaa-thankyou-card {
+  animation: namaaThankYouBloom 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.namaa-thankyou-crest {
+  animation: namaaAuraPulse 3.4s ease-in-out infinite;
+}
